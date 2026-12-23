@@ -28,7 +28,7 @@ export default function Landing({ stories }: { stories: Story[] }) {
     <main className="moodik-frame flex flex-col">
       <div className="moodik-paper flex-1">
         <header className="moodik-header flex items-center justify-between">
-          <div className="min-w-0">
+          <div className="moodik-brand min-w-0">
             <Image src="/moodik-logo.webp" alt="Moodik — Apa Kabarmu?" width={700} height={395} className="moodik-logo" priority unoptimized />
             <span className="moodik-tagline font-bold">Pulang gratis bersama Kacamatamoo</span>
           </div>
@@ -54,23 +54,25 @@ export default function Landing({ stories }: { stories: Story[] }) {
       </div>
 
       {selected && (
-        <Modal label={`Cerita ${selected.name}`} onClose={() => setSelected(null)}>
-          <div className="flex items-center gap-4 pr-10">
-            <Avatar story={selected} className="size-20" />
-            <div>
-              <h2 className="font-display text-3xl">{selected.name}</h2>
-              <p className="font-bold">Pulang ke {selected.destination}</p>
-              <p className="text-sm">{selected.id}</p>
+        <Modal variant="story" label={`Cerita ${selected.name}`} onClose={() => setSelected(null)}>
+          <div className="moodik-story-profile">
+            <Avatar story={selected} className="moodik-modal-avatar" />
+            <div className="min-w-0">
+              <h2 className="moodik-story-title font-display">{selected.name}</h2>
+              <p className="moodik-story-destination">Pulang ke {selected.destination}</p>
+              <span className="moodik-story-id">{selected.id}</span>
             </div>
           </div>
-          <p className="mt-5 text-lg font-bold">“{selected.message}”</p>
-          <p className="mt-3 leading-relaxed">{selected.story}</p>
+          <div className="moodik-story-copy">
+            <p className="moodik-story-quote">“{selected.message}”</p>
+            <p className="moodik-story-detail">{selected.story}</p>
+          </div>
         </Modal>
       )}
       {signup && (
-        <Modal label="Pendaftaran" onClose={() => setSignup(false)}>
-          <h2 className="pr-10 font-display text-2xl">Pendaftaran belum dibuka</h2>
-          <p className="mt-3">Siapkan dulu alasanmu untuk pulang. Formulir pendaftaran akan tersedia di halaman ini.</p>
+        <Modal variant="signup" label="Pendaftaran" onClose={() => setSignup(false)}>
+          <h2 className="moodik-signup-title font-display">Pendaftaran belum dibuka</h2>
+          <p className="moodik-signup-detail">Siapkan dulu alasanmu untuk pulang. Formulir pendaftaran akan tersedia di halaman ini.</p>
         </Modal>
       )}
     </main>

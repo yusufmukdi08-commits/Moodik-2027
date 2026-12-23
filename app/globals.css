@@ -147,6 +147,9 @@ button { cursor: pointer; }
     grid-template-areas: "header" "orbit" "pause" "stories" "cta";
     grid-template-rows: auto minmax(0, 1fr) auto auto auto;
   }
+  .moodik-header { justify-content: center; text-align: center; }
+  .moodik-brand { text-align: center; }
+  .moodik-logo { margin-inline: auto; object-position: center; }
   .moodik-desktop-cta { display: none; }
   .moodik-mobile-cta {
     display: block;
@@ -163,31 +166,133 @@ button { cursor: pointer; }
   }
   .moodik-desktop-cta { display: block; }
   .moodik-mobile-cta { display: none; }
-  .moodik-header { padding: 7px 14px; }
+  .moodik-header { padding: 7px 14px; justify-content: space-between; text-align: left; }
+  .moodik-brand { text-align: left; }
+  .moodik-logo { margin-inline: 0; object-position: left center; }
   .moodik-orbit-stage { padding: 8px 12px; }
   .moodik-pause { margin-bottom: 5px; }
   .moodik-story-track { align-self: center; padding-inline: 8px 12px; }
   .moodik-story-item { width: clamp(180px, 38vw, 288px); height: clamp(116px, 43dvh, 160px); }
 }
-/* Pita wajik untuk panel modal. */
-.wajik {
-  height: 18px;
-  background-color: var(--color-mint);
-  background-image: var(--moodik-grain), var(--moodik-diamonds);
-  background-size: 7px 9px, 13px 11px, 17px 19px, 24px 36px, 24px 36px, 24px 36px, 24px 36px;
-  background-position: 0 0, 3px 1px, 5px 7px, center, center, center, center;
+/* On phones in short landscape, move the CTA beside the orbit controls. */
+@media (max-height: 480px) and (min-aspect-ratio: 4/3) and (max-width: 639px),
+       (max-height: 480px) and (min-aspect-ratio: 4/3) and (pointer: coarse) {
+  .moodik-paper { grid-template-areas: "header header" "orbit stories" "pause cta"; }
+  .moodik-header { justify-content: center; text-align: center; }
+  .moodik-brand { text-align: center; }
+  .moodik-logo { margin-inline: auto; object-position: center; }
+  .moodik-desktop-cta { display: none; }
+  .moodik-mobile-cta { display: block; padding: 5px 12px 10px; }
 }
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
 
-dialog {
-  margin: auto; border: 0; padding: 0; background: transparent; color: inherit;
-  width: min(30rem, calc(100% - 2rem));
-  max-height: 88dvh;
+/* The patterned border appears only inside the dialogs, not on the landing. */
+.moodik-dialog {
+  --dialog-frame: clamp(11px, 3vw, 17px);
+  --dialog-bottom: var(--dialog-frame);
+  --dialog-limit: min(84dvh, 42rem);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: min(31rem, calc(100% - 32px));
+  height: fit-content;
+  max-width: none;
+  max-height: var(--dialog-limit);
+  background: transparent;
+  color: var(--color-teal);
+  overflow: visible;
+}
+.moodik-dialog::backdrop {
+  background: rgb(24 55 57 / .50);
+  backdrop-filter: blur(2px);
+}
+.moodik-dialog-frame {
+  box-sizing: border-box;
+  padding: var(--dialog-frame) var(--dialog-frame) var(--dialog-bottom);
+  border: 1px solid rgb(36 86 90 / .18);
+  border-radius: 30px;
+  background-color: var(--color-mint);
+  background-image: var(--moodik-grain), var(--moodik-diamonds);
+  background-size: 7px 9px, 13px 11px, 17px 19px, 36px 52px, 36px 52px, 36px 52px, 36px 52px;
+  background-position: 0 0, 3px 1px, 5px 7px, center top, center top, center top, center top;
+  box-shadow: 0 16px 48px rgb(24 55 57 / .26);
+}
+.moodik-dialog-frame:focus { outline: none; }
+.moodik-dialog-paper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 21px;
+  background: var(--color-cream) url("/moodik-paper.webp") center / 850px 451px;
+}
+.moodik-dialog-content {
+  box-sizing: border-box;
+  padding: clamp(18px, 5vw, 28px);
+  max-height: calc(var(--dialog-limit) - var(--dialog-frame) - var(--dialog-bottom) - 2px);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-dialog::backdrop { background: rgb(36 86 90 / .7); }
-@media (max-width: 639px) {
-  dialog { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 88dvh; }
+.moodik-dialog-close {
+  position: absolute;
+  z-index: 1;
+  inset: 10px 10px auto auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1.5px solid var(--color-teal);
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-teal);
+  transition: background-color .15s ease;
+}
+.moodik-dialog-close::before,
+.moodik-dialog-close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.moodik-dialog-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.moodik-dialog-close:hover,
+.moodik-dialog-close:focus-visible { background-color: var(--color-sun); }
+.moodik-dialog-close:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; }
+.moodik-story-profile { display: flex; align-items: center; gap: 12px; padding-right: 38px; }
+.moodik-modal-avatar { width: clamp(48px, 14vw, 68px); height: clamp(48px, 14vw, 68px); }
+.moodik-story-title { font-size: clamp(1.4rem, 5.8vw, 1.9rem); line-height: 1.15; overflow-wrap: anywhere; }
+.moodik-story-destination { font-size: .88rem; line-height: 1.4; font-weight: 600; margin-top: 3px; }
+.moodik-story-id {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-sun);
+  font-size: .7rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.moodik-story-copy { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(36 86 90 / .20); }
+.moodik-story-quote { font-size: clamp(1.05rem, 4.4vw, 1.25rem); line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
+.moodik-story-detail { margin-top: 12px; font-size: clamp(.9rem, 3.65vw, 1rem); line-height: 1.65; overflow-wrap: anywhere; }
+.moodik-signup-title { padding-right: 38px; font-size: clamp(1.45rem, 5.6vw, 1.85rem); line-height: 1.2; }
+.moodik-signup-detail { margin-top: 14px; font-size: clamp(.9rem, 3.65vw, 1rem); line-height: 1.65; }
+
+/* Story details remain centered on every screen. Signup is a bottom sheet on phones. */
+@media (max-width: 639px), (max-height: 480px) and (pointer: coarse) {
+  .moodik-dialog--signup {
+    --dialog-limit: 88dvh;
+    --dialog-bottom: max(var(--dialog-frame), env(safe-area-inset-bottom));
+    width: 100%;
+    inset: auto 0 0;
+    margin: auto 0 0;
+  }
+  .moodik-dialog--signup .moodik-dialog-frame { border-radius: 30px 30px 0 0; }
 }
