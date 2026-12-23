@@ -39,7 +39,7 @@ export default function StoryCarousel({ stories, paused, onSelect }: Props) {
         return (
           <li key={`${s.id}-${i}`} aria-hidden={copy || undefined} className="w-64 shrink-0 sm:w-72">
             <button type="button" tabIndex={copy ? -1 : 0} onClick={() => onSelect(s)}
-              className="flex h-full w-full flex-col gap-3 rounded-t-[2rem] rounded-b-lg border-2 border-teal bg-white p-4 text-left shadow-[4px_4px_0_var(--color-teal)]">
+              className="flex h-full w-full flex-col gap-3 rounded-[2rem] border-2 border-teal bg-white p-4 text-left shadow-[4px_4px_0_var(--color-teal)]">
               <span className="flex items-center gap-3">
                 <Avatar story={s} className="size-12" />
                 <span>
