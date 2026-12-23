@@ -32,32 +32,21 @@ button { cursor: pointer; }
     linear-gradient(to top right, var(--color-sun) 19%, transparent 19.5%),
     linear-gradient(to top left, var(--color-sun) 19%, transparent 19.5%);
 }
-.halftone {
-  background-color: var(--color-cream);
-  background-image: var(--moodik-grain);
-  background-size: 7px 9px, 13px 11px, 17px 19px;
-}
 .moodik-frame {
-  --frame-x: clamp(12px, 3.4vw, 52px);
-  --frame-y: clamp(8px, min(2.1vw, 3dvh), 30px);
-  --paper-radius: clamp(18px, 2.3vw, 36px);
-  --diamond-size: clamp(30px, 4vw, 60px) clamp(48px, 6.2vw, 92px);
-  /* Dynamic viewport follows mobile browser chrome, without page scrolling. */
+  /* Full-bleed paper, while keeping the landing locked to the visible screen. */
   box-sizing: border-box;
   width: 100%;
   height: 100vh;
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-  padding: max(var(--frame-y), env(safe-area-inset-top))
-    max(var(--frame-x), env(safe-area-inset-right))
-    max(var(--frame-y), env(safe-area-inset-bottom))
-    max(var(--frame-x), env(safe-area-inset-left));
-  background-color: var(--color-mint);
-  background-image: var(--moodik-grain), var(--moodik-diamonds);
-  background-size: 7px 9px, 13px 11px, 17px 19px,
-    var(--diamond-size), var(--diamond-size), var(--diamond-size), var(--diamond-size);
-  background-position: 0 0, 3px 1px, 5px 7px, center top, center top, center top, center top;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-color: var(--color-cream);
+  background-image: url("/moodik-paper.webp");
+  background-size: 850px 451px;
+  background-position: center;
+  background-repeat: repeat;
 }
 .moodik-paper {
   display: grid;
@@ -67,15 +56,20 @@ button { cursor: pointer; }
   min-height: 0;
   min-width: 0;
   overflow: hidden;
-  border-radius: var(--paper-radius);
-  box-shadow: 0 2px 5px rgb(36 86 90 / .08);
 }
 .moodik-header {
   grid-area: header;
   gap: 12px;
   padding: clamp(8px, 1.7dvh, 16px) clamp(14px, 3vw, 32px);
 }
-.moodik-logo { font-size: clamp(1.4rem, 3.6dvh, 1.875rem); line-height: 1; }
+.moodik-logo {
+  display: block;
+  width: auto;
+  height: clamp(42px, 9dvh, 88px);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
 .moodik-tagline { display: block; margin-top: 4px; font-size: clamp(.68rem, 1.65dvh, .875rem); line-height: 1.35; }
 .moodik-cta {
   flex-shrink: 0;

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import type { Story } from "@/types/story";
 import Avatar from "./Avatar";
 import Modal from "./Modal";
@@ -25,12 +26,12 @@ export default function Landing({ stories }: { stories: Story[] }) {
 
   return (
     <main className="moodik-frame flex flex-col">
-      <div className="moodik-paper halftone flex-1">
+      <div className="moodik-paper flex-1">
         <header className="moodik-header flex items-center justify-between">
-          <p className="min-w-0">
-            <span className="moodik-logo block font-display">MOODIK</span>
-            <span className="moodik-tagline font-bold">Apa Kabarmu? Pulang gratis bersama Kacamatamoo</span>
-          </p>
+          <div className="min-w-0">
+            <Image src="/moodik-logo.webp" alt="Moodik — Apa Kabarmu?" width={700} height={395} className="moodik-logo" priority unoptimized />
+            <span className="moodik-tagline font-bold">Pulang gratis bersama Kacamatamoo</span>
+          </div>
           {cta("moodik-desktop-cta")}
         </header>
 
@@ -47,7 +48,7 @@ export default function Landing({ stories }: { stories: Story[] }) {
         </button>
         <StoryCarousel stories={stories} paused={paused} onSelect={setSelected} />
 
-        <div className="moodik-mobile-cta border-t border-teal/20 bg-cream">
+        <div className="moodik-mobile-cta">
           {cta("w-full")}
         </div>
       </div>

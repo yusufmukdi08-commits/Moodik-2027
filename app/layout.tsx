@@ -8,6 +8,7 @@ const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-body" });
 export const metadata: Metadata = {
   title: "MOODIK — Apa Kabarmu?",
   description: "Program pulang gratis dari Kacamatamoo.",
+  icons: { icon: [{ url: "/moodik-favicon.png", type: "image/png", sizes: "96x96" }] },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
