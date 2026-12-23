@@ -21,3 +21,7 @@ Edit data lewat Supabase Table Editor. Set `published=true` untuk tampil, `false
 Konfigurasi publik bawaan di `lib/stories.ts` dapat dioverride dengan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (lihat `.env.example`). Kunci publishable bukan rahasia dan tidak memiliki izin tulis. Jangan commit secret key, service_role key, atau data pribadi.
 
 Pendaftaran masih ditutup. Formulir, validasi server, tabel privat pendaftar, dan admin/moderasi belum diimplementasikan. Jangan memasukkan data pribadi ke tabel cerita publik.
+
+## Admin internal
+
+Buka `/admin`. Dashboard server-side membaca semua cerita dan menyediakan pencarian, filter, tambah/edit, publish/unpublish. Tidak ada fungsi hapus permanen. Login menggunakan Supabase Auth (email dan password), cookie HttpOnly, dan RLS. Hanya anggota tabel `admin_users` dengan UUID terverifikasi yang dapat melihat draft atau menulis cerita. Buat user di Authentication → Users, lalu tambahkan UUID-nya ke tabel `admin_users` dari dashboard Supabase. Jangan kirim kata sandi lewat chat atau memasukkannya ke repository. Tidak ada self-service signup di UI admin.

@@ -1,9 +1,6 @@
 import type { Story } from "@/types/story";
 
-// Public Data API configuration (not a secret). Production overrides are supported
-// through environment variables. Never use a service-role/secret key here.
-const defaultUrl = "https://bylbgidmvqnyoifnmryo.supabase.co";
-const defaultPublishableKey = "sb_publishable_Rn8kI9CyIF27LxLCC3GWqA_PLBQByVB";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 
 interface StoryRow {
   id: string;
@@ -17,9 +14,7 @@ interface StoryRow {
 
 /** Read published public stories from the online database on every page request. */
 export async function getStories(): Promise<Story[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || defaultUrl;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || defaultPublishableKey;
+  const { url, key } = getSupabaseConfig();
   const endpoint = new URL("/rest/v1/stories", url);
   endpoint.searchParams.set("select", "id,name,destination,message,story,photo_url,is_demo");
   endpoint.searchParams.set("published", "eq.true");
