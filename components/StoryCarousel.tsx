@@ -29,7 +29,7 @@ export default function StoryCarousel({ stories, paused, onSelect }: Props) {
   const release = () => { held.current = false; resumeAt.current = performance.now() + 2000; };
 
   return (
-    <ul ref={track} aria-label="Cerita peserta" className="no-bar relative flex w-full gap-4 overflow-x-auto px-4 py-4"
+    <ul ref={track} aria-label="Cerita peserta" className="moodik-story-track no-bar relative flex"
       onMouseEnter={() => (held.current = true)} onMouseLeave={release}
       onFocus={(e) => { if (e.target.matches(":focus-visible")) held.current = true; }} onBlur={release}
       onTouchStart={() => (held.current = true)} onTouchEnd={release} onTouchCancel={release}
@@ -37,18 +37,18 @@ export default function StoryCarousel({ stories, paused, onSelect }: Props) {
       {[...stories, ...stories].map((s, i) => {
         const copy = i >= stories.length;
         return (
-          <li key={`${s.id}-${i}`} aria-hidden={copy || undefined} className="w-64 shrink-0 sm:w-72">
+          <li key={`${s.id}-${i}`} aria-hidden={copy || undefined} className="moodik-story-item shrink-0">
             <button type="button" tabIndex={copy ? -1 : 0} onClick={() => onSelect(s)}
-              className="flex h-full w-full flex-col gap-3 rounded-[2rem] border-2 border-teal bg-white p-4 text-left shadow-[4px_4px_0_var(--color-teal)]">
-              <span className="flex items-center gap-3">
-                <Avatar story={s} className="size-12" />
-                <span>
-                  <span className="block font-display text-lg leading-tight">{s.name}</span>
-                  <span className="block text-sm">Pulang ke {s.destination}</span>
+              className="moodik-story-card flex h-full w-full flex-col border-2 border-teal bg-white text-left shadow-[4px_4px_0_var(--color-teal)]">
+              <span className="flex min-w-0 items-center gap-2">
+                <Avatar story={s} className="moodik-card-avatar" />
+                <span className="min-w-0">
+                  <span className="moodik-card-name block truncate font-display leading-tight">{s.name}</span>
+                  <span className="moodik-card-text block truncate">Pulang ke {s.destination}</span>
                 </span>
               </span>
-              <span className="text-sm font-medium">“{s.message}”</span>
-              <span className="mt-auto self-end rounded-full bg-sun px-2 text-xs font-bold">{s.id}</span>
+              <span className="moodik-card-text line-clamp-2 font-medium">“{s.message}”</span>
+              <span className="moodik-card-id mt-auto self-end rounded-full bg-sun px-2 font-bold">{s.id}</span>
             </button>
           </li>
         );

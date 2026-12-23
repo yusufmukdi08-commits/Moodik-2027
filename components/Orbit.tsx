@@ -23,7 +23,7 @@ function Ring({ stories, radius, speed, offset, paused, onSelect }: Props & { ra
             <motion.button type="button" style={{ rotate: counter }} whileHover={{ scale: 1.18 }}
               onClick={() => onSelect(s)} aria-label={`Baca cerita ${s.name}, pulang ke ${s.destination}`}
               className="pointer-events-auto block rounded-full">
-              <Avatar story={s} className="size-9 sm:size-14" />
+              <Avatar story={s} className="moodik-orbit-avatar" />
             </motion.button>
           </div>
         );
@@ -35,10 +35,10 @@ function Ring({ stories, radius, speed, offset, paused, onSelect }: Props & { ra
 export default function Orbit(props: Props) {
   const { stories } = props;
   return (
-    <div className="relative mx-auto aspect-square w-[min(94vw,max(20rem,62svh),44rem)] max-w-full">
+    <div className="moodik-orbit">
       <Ring {...props} stories={stories.slice(0, 3)} radius={34} speed={7} offset={30} />
       <Ring {...props} stories={stories.slice(3)} radius={47} speed={-4} offset={0} />
-      <h1 className="pointer-events-none absolute inset-0 m-auto h-fit w-[48%] text-balance text-center font-display text-[clamp(1.3rem,4.2vmin,2.75rem)] leading-tight">
+      <h1 className="moodik-orbit-heading pointer-events-none absolute inset-0 m-auto h-fit w-[48%] text-balance text-center font-display">
         Setiap orang punya alasan untuk pulang.
       </h1>
     </div>

@@ -18,38 +18,38 @@ export default function Landing({ stories }: { stories: Story[] }) {
 
   const cta = (extra: string) => (
     <button type="button" onClick={() => setSignup(true)}
-      className={`rounded-full border-2 border-teal bg-sun px-6 py-3 font-bold shadow-[3px_3px_0_var(--color-teal)] active:translate-y-0.5 ${extra}`}>
+      className={`moodik-cta rounded-full border-2 border-teal bg-sun font-bold shadow-[3px_3px_0_var(--color-teal)] active:translate-y-0.5 ${extra}`}>
       Aku Juga Mau Pulang
     </button>
   );
 
   return (
-    <main className="moodik-frame flex min-h-svh flex-col">
-      <div className="moodik-paper halftone flex min-w-0 flex-1 flex-col overflow-hidden pb-24 sm:pb-0">
-        <header className="flex items-center justify-between px-4 py-3 sm:px-8">
-          <p>
-            <span className="block font-display text-3xl leading-none">MOODIK</span>
-            <span className="text-sm font-bold">Apa Kabarmu? Pulang gratis bersama Kacamatamoo</span>
+    <main className="moodik-frame flex flex-col">
+      <div className="moodik-paper halftone flex-1">
+        <header className="moodik-header flex items-center justify-between">
+          <p className="min-w-0">
+            <span className="moodik-logo block font-display">MOODIK</span>
+            <span className="moodik-tagline font-bold">Apa Kabarmu? Pulang gratis bersama Kacamatamoo</span>
           </p>
-          {cta("hidden sm:block")}
+          {cta("moodik-desktop-cta")}
         </header>
 
         {/* jeda orbit saat kursor atau fokus berada di foto profil */}
         <div onPointerOver={(e) => setBusy(!!(e.target as Element).closest("button"))}
           onPointerLeave={() => setBusy(false)} onFocus={(e) => { if (e.target.matches(":focus-visible")) setBusy(true); }} onBlur={() => setBusy(false)}
-          className="flex min-w-0 flex-1 items-center px-3 py-4 sm:px-6">
+          className="moodik-orbit-stage">
           <Orbit stories={stories} paused={paused} onSelect={setSelected} />
         </div>
 
         <button type="button" onClick={() => setStopped(!stopped)} aria-pressed={stopped}
-          className="self-center text-sm font-bold underline">
+          className="moodik-pause font-bold underline">
           {stopped ? "Putar animasi" : "Jeda animasi"}
         </button>
         <StoryCarousel stories={stories} paused={paused} onSelect={setSelected} />
-      </div>
 
-      <div className="moodik-mobile-cta fixed z-10 border-t border-teal/20 bg-cream p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
-        {cta("w-full")}
+        <div className="moodik-mobile-cta border-t border-teal/20 bg-cream">
+          {cta("w-full")}
+        </div>
       </div>
 
       {selected && (
