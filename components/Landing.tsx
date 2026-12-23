@@ -30,7 +30,6 @@ export default function Landing({ stories }: { stories: Story[] }) {
         <header className="moodik-header flex items-center justify-between">
           <div className="moodik-brand min-w-0">
             <Image src="/moodik-logo.webp" alt="Moodik — Apa Kabarmu?" width={700} height={395} className="moodik-logo" priority unoptimized />
-            <span className="moodik-tagline font-bold">Pulang gratis bersama Kacamatamoo</span>
           </div>
           {cta("moodik-desktop-cta")}
         </header>
@@ -71,7 +70,7 @@ export default function Landing({ stories }: { stories: Story[] }) {
       )}
       {signup && (
         <Modal variant="signup" label="Pendaftaran" onClose={() => setSignup(false)}>
-          <h2 className="moodik-signup-title font-display">Pendaftaran belum dibuka</h2>
+          <h2 className="moodik-signup-title">Pendaftaran belum dibuka</h2>
           <p className="moodik-signup-detail">Siapkan dulu alasanmu untuk pulang. Formulir pendaftaran akan tersedia di halaman ini.</p>
         </Modal>
       )}

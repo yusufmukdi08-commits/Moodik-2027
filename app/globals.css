@@ -70,7 +70,6 @@ button { cursor: pointer; }
   object-fit: contain;
   object-position: left center;
 }
-.moodik-tagline { display: block; margin-top: 4px; font-size: clamp(.68rem, 1.65dvh, .875rem); line-height: 1.35; }
 .moodik-cta {
   flex-shrink: 0;
   font-size: clamp(.75rem, 1.8dvh, 1rem);
@@ -282,17 +281,50 @@ button { cursor: pointer; }
 .moodik-story-copy { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgb(36 86 90 / .20); }
 .moodik-story-quote { font-size: clamp(1.05rem, 4.4vw, 1.25rem); line-height: 1.4; font-weight: 700; overflow-wrap: anywhere; }
 .moodik-story-detail { margin-top: 12px; font-size: clamp(.9rem, 3.65vw, 1rem); line-height: 1.65; overflow-wrap: anywhere; }
-.moodik-signup-title { padding-right: 38px; font-size: clamp(1.45rem, 5.6vw, 1.85rem); line-height: 1.2; }
-.moodik-signup-detail { margin-top: 14px; font-size: clamp(.9rem, 3.65vw, 1rem); line-height: 1.65; }
+/* Registration is a neutral UI sheet with only the cream paper background. */
+.moodik-dialog--signup {
+  --dialog-frame: 0px;
+  --dialog-bottom: 0px;
+  color: #242b29;
+}
+.moodik-dialog--signup::backdrop {
+  background: rgb(0 0 0 / .36);
+  backdrop-filter: none;
+}
+.moodik-dialog--signup .moodik-dialog-frame {
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  box-shadow: 0 12px 36px rgb(0 0 0 / .18);
+}
+.moodik-dialog--signup .moodik-dialog-paper { border-radius: 18px; }
+.moodik-dialog--signup .moodik-dialog-close {
+  background: transparent;
+  border: 0;
+  color: #4a514f;
+}
+.moodik-dialog--signup .moodik-dialog-close:hover,
+.moodik-dialog--signup .moodik-dialog-close:focus-visible { background: rgb(0 0 0 / .06); }
+.moodik-signup-title {
+  padding-right: 38px;
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 4.8vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.moodik-signup-detail { margin-top: 12px; font-size: clamp(.9rem, 3.65vw, 1rem); line-height: 1.6; color: #4a514f; }
 
 /* Story details remain centered on every screen. Signup is a bottom sheet on phones. */
 @media (max-width: 639px), (max-height: 480px) and (pointer: coarse) {
   .moodik-dialog--signup {
     --dialog-limit: 88dvh;
-    --dialog-bottom: max(var(--dialog-frame), env(safe-area-inset-bottom));
+    --dialog-bottom: 0px;
     width: 100%;
     inset: auto 0 0;
     margin: auto 0 0;
   }
-  .moodik-dialog--signup .moodik-dialog-frame { border-radius: 30px 30px 0 0; }
+  .moodik-dialog--signup .moodik-dialog-frame,
+  .moodik-dialog--signup .moodik-dialog-paper { border-radius: 20px 20px 0 0; }
+  .moodik-dialog--signup .moodik-dialog-content { padding-bottom: calc(clamp(18px, 5vw, 28px) + env(safe-area-inset-bottom)); }
 }
