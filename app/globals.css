@@ -328,3 +328,16 @@ button { cursor: pointer; }
   .moodik-dialog--signup .moodik-dialog-paper { border-radius: 20px 20px 0 0; }
   .moodik-dialog--signup .moodik-dialog-content { padding-bottom: calc(clamp(18px, 5vw, 28px) + env(safe-area-inset-bottom)); }
 }
+
+/* Fixed-height carousel preview and optional duration in full story. */
+.moodik-cta { text-align:center; text-decoration:none; }
+.moodik-mobile-cta .moodik-cta { display:block; }
+.moodik-story-item { height:clamp(150px, 25dvh, 198px); }
+.moodik-story-card { gap:clamp(5px, 1dvh, 9px); }
+.moodik-card-copy { display:grid; gap:4px; overflow:hidden; }
+.moodik-card-excerpt { font-size:clamp(.68rem,1.6dvh,.78rem); line-height:1.35; color:#536e6d; }
+.moodik-card-id { flex-shrink:0; }
+.moodik-story-duration { display:grid; gap:2px; padding:10px 12px; border-radius:10px; background:#e4eee5; }
+.moodik-story-duration span { font-size:.72em; color:#587571; }
+.moodik-story-duration strong { font-size:.85em; }
+@media(max-height:480px) and (min-aspect-ratio:4/3){.moodik-story-item {height:clamp(135px,47dvh,182px)}.moodik-card-excerpt{-webkit-line-clamp:1}.moodik-card-copy>.moodik-card-text{-webkit-line-clamp:1}}

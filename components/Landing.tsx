@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { durationLabel } from "@/lib/registration";
 import type { Story } from "@/types/story";
 import Avatar from "./Avatar";
 import Modal from "./Modal";
@@ -9,19 +11,18 @@ import StoryCarousel from "./StoryCarousel";
 
 export default function Landing({ stories, storiesUnavailable = false }: { stories: Story[]; storiesUnavailable?: boolean }) {
   const [selected, setSelected] = useState<Story | null>(null);
-  const [signup, setSignup] = useState(false);
   const [stopped, setStopped] = useState(false);
   const [busy, setBusy] = useState(false);
-  const paused = stopped || busy || signup || selected !== null;
+  const paused = stopped || busy || selected !== null;
 
   // lepaskan jeda bila modal ditutup
-  useEffect(() => { if (!selected && !signup) setBusy(false); }, [selected, signup]);
+  useEffect(() => { if (!selected) setBusy(false); }, [selected]);
 
   const cta = (extra: string) => (
-    <button type="button" onClick={() => setSignup(true)}
+    <Link href="/daftar"
       className={`moodik-cta rounded-full border-2 border-teal bg-sun font-bold shadow-[3px_3px_0_var(--color-teal)] active:translate-y-0.5 ${extra}`}>
       Aku Juga Mau Pulang
-    </button>
+    </Link>
   );
 
   return (
@@ -71,13 +72,8 @@ export default function Landing({ stories, storiesUnavailable = false }: { stori
           <div className="moodik-story-copy">
             <p className="moodik-story-quote">“{selected.message}”</p>
             <p className="moodik-story-detail">{selected.story}</p>
+            {selected.duration && <div className="moodik-story-duration"><span>Terakhir kali pulang</span><strong>{durationLabel(selected.duration)} yang lalu</strong></div>}
           </div>
-        </Modal>
-      )}
-      {signup && (
-        <Modal variant="signup" label="Pendaftaran" onClose={() => setSignup(false)}>
-          <h2 className="moodik-signup-title">Pendaftaran belum dibuka</h2>
-          <p className="moodik-signup-detail">Siapkan dulu alasanmu untuk pulang. Formulir pendaftaran akan tersedia di halaman ini.</p>
         </Modal>
       )}
     </main>

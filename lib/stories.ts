@@ -10,13 +10,14 @@ interface StoryRow {
   story: string;
   photo_url: string | null;
   is_demo: boolean;
+  duration: Story["duration"];
 }
 
 /** Read published public stories from the online database on every page request. */
 export async function getStories(): Promise<Story[]> {
   const { url, key } = getSupabaseConfig();
   const endpoint = new URL("/rest/v1/stories", url);
-  endpoint.searchParams.set("select", "id,name,destination,message,story,photo_url,is_demo");
+  endpoint.searchParams.set("select", "id,name,destination,message,story,photo_url,is_demo,duration");
   endpoint.searchParams.set("published", "eq.true");
   endpoint.searchParams.set("order", "sort_order.asc,id.asc");
   endpoint.searchParams.set("limit", "100");
@@ -32,7 +33,7 @@ export async function getStories(): Promise<Story[]> {
   if (!response.ok) throw new Error(`Story API HTTP ${response.status}`);
   const rows: StoryRow[] = await response.json();
   if (!Array.isArray(rows)) throw new Error("Unexpected story API response");
-  return rows.map(({ id, name, destination, message, story, photo_url, is_demo }) => ({
-    id, name, destination, message, story, photoUrl: photo_url, isDemo: is_demo,
+  return rows.map(({ id, name, destination, message, story, photo_url, is_demo, duration }) => ({
+    id, name, destination, message, story, photoUrl: photo_url, isDemo: is_demo, duration,
   }));
 }

@@ -51,6 +51,7 @@ export async function saveStory(form: FormData) {
       !Number.isInteger(sort_order) || sort_order < 0 || sort_order > 1000000000) fail("invalid-story");
   const values = { name, destination, message, story, sort_order, published, is_demo };
   if (operation === "new") {
+    if (!/^MDK-\d{3,5}$/.test(id)) fail("invalid-story");
     const { error } = await client.from("stories").insert({ id, ...values });
     if (error) fail(error.code === "23505" ? "id-exists" : "save-failed");
   } else if (operation === "edit") {

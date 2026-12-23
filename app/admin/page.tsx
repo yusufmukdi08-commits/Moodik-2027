@@ -52,7 +52,7 @@ function Editor({ row, suggestedId, nextOrder, notice }: { row?: Row; suggestedI
     {notice && !success.has(notice) && <Notice code={notice} />}
     <form action={saveStory} className="ad-form">
       <input type="hidden" name="operation" value={isNew ? "new" : "edit"} />
-      <label>ID cerita<input name="id" defaultValue={row?.id ?? suggestedId} pattern="MDK-[0-9]{3,12}" required readOnly={!isNew} maxLength={16} /></label>
+      <label>ID cerita<input name="id" defaultValue={row?.id ?? suggestedId} pattern={isNew?"MDK-[0-9]{3,5}":"MDK-[0-9]{3,12}"} required readOnly={!isNew} maxLength={16} /></label>
       <div className="ad-form-grid"><label>Nama<input name="name" defaultValue={row?.name} required maxLength={120} /></label><label>Tujuan pulang<input name="destination" defaultValue={row?.destination} required maxLength={120} /></label></div>
       <label>Pesan singkat<textarea name="message" defaultValue={row?.message} rows={2} required maxLength={250} /></label>
       <label>Cerita lengkap<textarea name="story" defaultValue={row?.story} rows={5} required maxLength={3000} /></label>
@@ -87,7 +87,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       ? client.from("stories").select(select).eq("id", params.edit).maybeSingle() : Promise.resolve({ data: null, error: null }),
   ]);
   const rows = (list.data ?? []) as Row[];
-  const nextId = Math.max(0, ...(ids.data ?? []).map(r => Number(r.id.slice(4)) || 0)) + 1;
+  const nextId = Math.max(0, ...(ids.data ?? []).filter(r=>/^MDK-[0-9]{3,5}$/.test(r.id)).map(r => Number(r.id.slice(4)) || 0)) + 1;
   const nextOrder = Math.max(0, ...(ids.data ?? []).map(r => r.sort_order)) + 1;
   const suggestedId = "MDK-" + String(nextId).padStart(3, "0");
   const totalCount = list.count ?? 0;
@@ -100,10 +100,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     { label: "Cerita contoh", value: demo.count, detail: "Bukan pendaftar asli" },
   ];
   return <main className="ad-shell">
-    <aside className="ad-sidebar"><Logo /><div className="ad-side-label">ADMIN PANEL</div><nav aria-label="Menu admin"><Link className="ad-nav-active" href="/admin">▤ &nbsp; Kelola cerita</Link><Link href="/">↗ &nbsp; Lihat website</Link></nav><p className="ad-sidebar-note">MOODIK 2027</p></aside>
+    <aside className="ad-sidebar"><Logo /><div className="ad-side-label">ADMIN PANEL</div><nav aria-label="Menu admin"><Link className="ad-nav-active" href="/admin">▤ &nbsp; Kelola cerita</Link><Link href="/admin/pendaftar">◎ &nbsp; Pendaftar</Link><Link href="/">↗ &nbsp; Lihat website</Link></nav><p className="ad-sidebar-note">MOODIK 2027</p></aside>
     <div className="ad-content">
       <header className="ad-topbar"><div className="ad-mobile-brand"><Logo /></div><div className="ad-account"><span className="ad-account-dot" /><span>{user.email ?? "Admin"}</span><form action={logout}><button className="ad-secondary" type="submit">Keluar</button></form></div></header>
       <div className="ad-container">
+        <nav className="ad-mobile-nav"><Link href="/admin" className="active">Kelola cerita</Link><Link href="/admin/pendaftar">Pendaftar</Link></nav>
         <div className="ad-page-heading"><div><p className="ad-eyebrow">DASHBOARD ADMIN</p><h1>Kelola cerita</h1><p className="ad-muted">Kelola cerita yang tampil di landing page Moodik.</p></div><Link href="/admin?edit=new#story-editor" className="ad-primary">+ Tambah cerita</Link></div>
         <Notice code={params.notice && !params.edit ? params.notice : undefined} />
         {(list.error || total.error || live.error || demo.error || ids.error) && <p role="alert" className="ad-notice ad-error">Sebagian data gagal dimuat. Muat ulang halaman.</p>}

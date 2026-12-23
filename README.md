@@ -25,3 +25,15 @@ Pendaftaran masih ditutup. Formulir, validasi server, tabel privat pendaftar, da
 ## Admin internal
 
 Buka `/admin`. Dashboard server-side membaca semua cerita dan menyediakan pencarian, filter, tambah/edit, publish/unpublish. Tidak ada fungsi hapus permanen. Login menggunakan Supabase Auth (email dan password), cookie HttpOnly, dan RLS. Hanya anggota tabel `admin_users` dengan UUID terverifikasi yang dapat melihat draft atau menulis cerita. Buat user di Authentication → Users, lalu tambahkan UUID-nya ke tabel `admin_users` dari dashboard Supabase. Jangan kirim kata sandi lewat chat atau memasukkannya ke repository. Tidak ada self-service signup di UI admin.
+
+## Pendaftaran (fase 3)
+
+- CTA menuju `/daftar`: empat langkah responsif; landing page tetap tidak scroll.
+- Kota asal: 514 kabupaten/kota dari dataset Kemendagri 2025, sumber dan lisensi di `docs/registration-cities-LICENSE.txt`. Destination hanya Semarang, Solo, Surabaya.
+- `registration_settings` menyimpan status buka/tutup; default ditutup agar tidak menerima PII sebelum launch. Admin membuka dari `/admin/pendaftar`.
+- `moodik-register` (Supabase Edge Function) menerima multipart form dengan publishable API key, memeriksa status, rate limit, honeypot, ukuran dan jenis file, serta validasi data. Key secret hanya berasal dari default secrets Edge Function. Satu pendaftaran per email. Tidak ada secret di Vercel.
+- Foto dan screenshot berada pada bucket privat `moodik-registration-files`. Browser re-encode profil ke JPEG dan fungsi menghapus metadata JPEG; bukti follow tidak dipublikasikan.
+- Admin dapat memeriksa gambar melalui route terotentikasi, mengubah status verifikasi dan seleksi secara terpisah, serta memublikasikan cerita hanya setelah terverifikasi dan memiliki persetujuan publikasi. Profil publik diakses melalui route yang mengecek status cerita. Nomor WA, email, media sosial, kota asal, jawaban kabar dan bukti follow tidak muncul di tabel cerita publik.
+- Nomor registrasi menggunakan ID enam digit (MDK-000009 dst), berbeda dari story contoh/manual. Belum ada pengiriman email/WhatsApp otomatis.
+- Sebelum campaign massal: uji submit riil dengan data yang berizin, review wording persetujuan dan kebijakan retensi/penghapusan, pertimbangkan CAPTCHA/anti-bot tambahan, kapasitas/quota Storage, serta Auth leaked password protection untuk admin jika tersedia.
+

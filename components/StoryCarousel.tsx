@@ -47,7 +47,7 @@ export default function StoryCarousel({ stories, paused, onSelect }: Props) {
                   <span className="moodik-card-text block truncate">Pulang ke {s.destination}</span>
                 </span>
               </span>
-              <span className="moodik-card-text line-clamp-2 font-medium">“{s.message}”</span>
+              <span className="moodik-card-copy min-h-0"><span className="moodik-card-text line-clamp-2 font-medium">“{s.message}”</span><span className="moodik-card-excerpt line-clamp-2">{s.story}</span></span>
               <span className="moodik-card-id mt-auto self-end rounded-full bg-sun px-2 font-bold">{s.id}{s.isDemo && " · Contoh"}</span>
             </button>
           </li>
