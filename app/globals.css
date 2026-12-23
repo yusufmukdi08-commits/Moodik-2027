@@ -13,14 +13,52 @@ body { background: var(--color-cream); color: var(--color-teal); font-family: va
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 3px; }
 
-/* titik halftone */
-.halftone { background-image: radial-gradient(rgb(36 86 90 / .13) 1.2px, transparent 1.4px); background-size: 10px 10px; }
-/* pita wajik */
+/* Tekstur cetak halus dan pola wajik khas Moodik. */
+:root {
+  --moodik-grain:
+    radial-gradient(circle at 23% 29%, rgb(36 86 90 / .12) .35px, transparent .85px),
+    radial-gradient(circle at 69% 71%, rgb(36 86 90 / .09) .45px, transparent .95px),
+    radial-gradient(circle at 43% 13%, rgb(255 255 255 / .38) .55px, transparent 1px);
+  --moodik-diamonds:
+    linear-gradient(to bottom right, var(--color-sun) 19%, transparent 19.5%),
+    linear-gradient(to bottom left, var(--color-sun) 19%, transparent 19.5%),
+    linear-gradient(to top right, var(--color-sun) 19%, transparent 19.5%),
+    linear-gradient(to top left, var(--color-sun) 19%, transparent 19.5%);
+}
+.halftone {
+  background-color: var(--color-cream);
+  background-image: var(--moodik-grain);
+  background-size: 7px 9px, 13px 11px, 17px 19px;
+}
+.moodik-frame {
+  --frame-x: clamp(12px, 3.4vw, 52px);
+  --frame-y: clamp(12px, 2.1vw, 30px);
+  --paper-radius: clamp(18px, 2.3vw, 36px);
+  --diamond-size: clamp(30px, 4vw, 60px) clamp(48px, 6.2vw, 92px);
+  padding: var(--frame-y) var(--frame-x);
+  background-color: var(--color-mint);
+  background-image: var(--moodik-grain), var(--moodik-diamonds);
+  background-size: 7px 9px, 13px 11px, 17px 19px,
+    var(--diamond-size), var(--diamond-size), var(--diamond-size), var(--diamond-size);
+  background-position: 0 0, 3px 1px, 5px 7px, center top, center top, center top, center top;
+}
+.moodik-paper {
+  border-radius: var(--paper-radius);
+  box-shadow: 0 2px 5px rgb(36 86 90 / .08);
+}
+.moodik-mobile-cta {
+  left: var(--frame-x);
+  right: var(--frame-x);
+  bottom: var(--frame-y);
+  border-radius: 0 0 var(--paper-radius) var(--paper-radius);
+}
+/* Pita wajik untuk panel modal. */
 .wajik {
-  height: 18px; background-color: var(--color-teal);
-  background-image: linear-gradient(45deg, var(--color-sun) 25%, transparent 25% 75%, var(--color-sun) 75%),
-    linear-gradient(-45deg, var(--color-sun) 25%, transparent 25% 75%, var(--color-sun) 75%);
-  background-size: 18px 18px;
+  height: 18px;
+  background-color: var(--color-mint);
+  background-image: var(--moodik-grain), var(--moodik-diamonds);
+  background-size: 7px 9px, 13px 11px, 17px 19px, 24px 36px, 24px 36px, 24px 36px, 24px 36px;
+  background-position: 0 0, 3px 1px, 5px 7px, center, center, center, center;
 }
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }

@@ -24,30 +24,31 @@ export default function Landing({ stories }: { stories: Story[] }) {
   );
 
   return (
-    <main className="halftone flex min-h-svh flex-col overflow-x-clip pb-24 sm:pb-0">
-      <div className="wajik" />
-      <header className="flex items-center justify-between px-4 py-3 sm:px-8">
-        <p>
-          <span className="block font-display text-3xl leading-none">MOODIK</span>
-          <span className="text-sm font-bold">Apa Kabarmu? Pulang gratis bersama Kacamatamoo</span>
-        </p>
-        {cta("hidden sm:block")}
-      </header>
+    <main className="moodik-frame flex min-h-svh flex-col">
+      <div className="moodik-paper halftone flex min-w-0 flex-1 flex-col overflow-hidden pb-24 sm:pb-0">
+        <header className="flex items-center justify-between px-4 py-3 sm:px-8">
+          <p>
+            <span className="block font-display text-3xl leading-none">MOODIK</span>
+            <span className="text-sm font-bold">Apa Kabarmu? Pulang gratis bersama Kacamatamoo</span>
+          </p>
+          {cta("hidden sm:block")}
+        </header>
 
-      {/* jeda orbit saat kursor atau fokus berada di foto profil */}
-      <div onPointerOver={(e) => setBusy(!!(e.target as Element).closest("button"))}
-        onPointerLeave={() => setBusy(false)} onFocus={(e) => { if (e.target.matches(":focus-visible")) setBusy(true); }} onBlur={() => setBusy(false)}
-        className="flex flex-1 items-center py-4">
-        <Orbit stories={stories} paused={paused} onSelect={setSelected} />
+        {/* jeda orbit saat kursor atau fokus berada di foto profil */}
+        <div onPointerOver={(e) => setBusy(!!(e.target as Element).closest("button"))}
+          onPointerLeave={() => setBusy(false)} onFocus={(e) => { if (e.target.matches(":focus-visible")) setBusy(true); }} onBlur={() => setBusy(false)}
+          className="flex min-w-0 flex-1 items-center px-3 py-4 sm:px-6">
+          <Orbit stories={stories} paused={paused} onSelect={setSelected} />
+        </div>
+
+        <button type="button" onClick={() => setStopped(!stopped)} aria-pressed={stopped}
+          className="self-center text-sm font-bold underline">
+          {stopped ? "Putar animasi" : "Jeda animasi"}
+        </button>
+        <StoryCarousel stories={stories} paused={paused} onSelect={setSelected} />
       </div>
 
-      <button type="button" onClick={() => setStopped(!stopped)} aria-pressed={stopped}
-        className="self-center text-sm font-bold underline">
-        {stopped ? "Putar animasi" : "Jeda animasi"}
-      </button>
-      <StoryCarousel stories={stories} paused={paused} onSelect={setSelected} />
-
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-teal bg-mint p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+      <div className="moodik-mobile-cta fixed z-10 border-t border-teal/20 bg-cream p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
         {cta("w-full")}
       </div>
 
