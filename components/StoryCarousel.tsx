@@ -29,7 +29,7 @@ export default function StoryCarousel({ stories, paused, onSelect }: Props) {
   const release = () => { held.current = false; resumeAt.current = performance.now() + 2000; };
 
   return (
-    <ul ref={track} aria-label="Cerita peserta" className="moodik-story-track no-bar relative flex"
+    <ul ref={track} aria-label="Cerita pulang" className="moodik-story-track no-bar relative flex"
       onMouseEnter={() => (held.current = true)} onMouseLeave={release}
       onFocus={(e) => { if (e.target.matches(":focus-visible")) held.current = true; }} onBlur={release}
       onTouchStart={() => (held.current = true)} onTouchEnd={release} onTouchCancel={release}
@@ -48,7 +48,7 @@ export default function StoryCarousel({ stories, paused, onSelect }: Props) {
                 </span>
               </span>
               <span className="moodik-card-text line-clamp-2 font-medium">“{s.message}”</span>
-              <span className="moodik-card-id mt-auto self-end rounded-full bg-sun px-2 font-bold">{s.id}</span>
+              <span className="moodik-card-id mt-auto self-end rounded-full bg-sun px-2 font-bold">{s.id}{s.isDemo && " · Contoh"}</span>
             </button>
           </li>
         );

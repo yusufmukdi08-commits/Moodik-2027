@@ -4,5 +4,6 @@ export interface Story {
   destination: string;
   message: string;
   story: string;
+  isDemo: boolean; // true = fictional example, not an applicant
   photoUrl: string | null; // null = placeholder
 }

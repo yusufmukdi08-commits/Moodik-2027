@@ -7,7 +7,7 @@ import Modal from "./Modal";
 import Orbit from "./Orbit";
 import StoryCarousel from "./StoryCarousel";
 
-export default function Landing({ stories }: { stories: Story[] }) {
+export default function Landing({ stories, storiesUnavailable = false }: { stories: Story[]; storiesUnavailable?: boolean }) {
   const [selected, setSelected] = useState<Story | null>(null);
   const [signup, setSignup] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -45,7 +45,13 @@ export default function Landing({ stories }: { stories: Story[] }) {
           className="moodik-pause font-bold underline">
           {stopped ? "Putar animasi" : "Jeda animasi"}
         </button>
-        <StoryCarousel stories={stories} paused={paused} onSelect={setSelected} />
+        {stories.length > 0 ? (
+          <StoryCarousel stories={stories} paused={paused} onSelect={setSelected} />
+        ) : (
+          <div className="moodik-story-track flex items-center justify-center text-center" role="status">
+            <p>{storiesUnavailable ? "Cerita belum dapat dimuat. Coba muat ulang." : "Belum ada cerita yang ditampilkan."}</p>
+          </div>
+        )}
 
         <div className="moodik-mobile-cta">
           {cta("w-full")}
@@ -59,7 +65,7 @@ export default function Landing({ stories }: { stories: Story[] }) {
             <div className="min-w-0">
               <h2 className="moodik-story-title font-display">{selected.name}</h2>
               <p className="moodik-story-destination">Pulang ke {selected.destination}</p>
-              <span className="moodik-story-id">{selected.id}</span>
+              <span className="moodik-story-id">{selected.id}{selected.isDemo && " · Contoh cerita"}</span>
             </div>
           </div>
           <div className="moodik-story-copy">

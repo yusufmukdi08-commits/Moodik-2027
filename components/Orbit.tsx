@@ -37,7 +37,7 @@ export default function Orbit(props: Props) {
   return (
     <div className="moodik-orbit">
       <Ring {...props} stories={stories.slice(0, 3)} radius={34} speed={7} offset={30} />
-      <Ring {...props} stories={stories.slice(3)} radius={47} speed={-4} offset={0} />
+      <Ring {...props} stories={stories.slice(3, 8)} radius={47} speed={-4} offset={0} />
       <h1 className="moodik-orbit-heading pointer-events-none absolute inset-0 m-auto h-fit w-[48%] text-balance text-center font-display">
         Setiap orang punya alasan untuk pulang.
       </h1>

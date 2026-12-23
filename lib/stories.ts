@@ -1,23 +1,43 @@
 import type { Story } from "@/types/story";
 
-// Data fiktif: [nama, tujuan, pesan singkat, cerita]
-const rows: [string, string, string, string][] = [
-  ["Sekar", "Yogyakarta", "Ibu masih menyisakan kursi di meja makan.", "Sudah dua Lebaran aku cuma hadir lewat layar ponsel. Tahun ini aku mau bantu Ibu mengupas bawang lagi."],
-  ["Bima", "Madiun", "Mau lihat Bapak panen sekali lagi.", "Bapak bilang tidak perlu pulang kalau repot. Tapi beliau selalu tanya tanggal liburku."],
-  ["Laras", "Solo", "Adikku sudah lebih tinggi dariku.", "Waktu aku merantau, dia masih minta diantar sekolah. Aku ingin kenal dia lagi."],
-  ["Raka", "Semarang", "Rindu angkringan dan teman lama.", "Kami dulu berlima. Janjinya, setahun sekali harus lengkap."],
-  ["Ayu", "Purwokerto", "Nenek menunggu di teras tiap sore.", "Kata Ibu, Nenek hafal jam bus dari Jakarta. Aku mau turun dari salah satunya."],
-  ["Dimas", "Surabaya", "Anakku ingin dijemput ayahnya.", "Selama ini aku ayah di video call. Kali ini aku mau menggendongnya langsung."],
-  ["Nadia", "Cirebon", "Ziarah ke makam Ayah.", "Aku belum sempat cerita bahwa aku sudah dapat kerja tetap."],
-  ["Galih", "Wonogiri", "Pulang biar bisa berangkat lagi.", "Setiap dari rumah, rasanya seperti mengisi ulang tenaga."],
-];
+// Public Data API configuration (not a secret). Production overrides are supported
+// through environment variables. Never use a service-role/secret key here.
+const defaultUrl = "https://bylbgidmvqnyoifnmryo.supabase.co";
+const defaultPublishableKey = "sb_publishable_Rn8kI9CyIF27LxLCC3GWqA_PLBQByVB";
 
-const stories: Story[] = rows.map(([name, destination, message, story], i) => ({
-  id: `MDK-${String(i + 1).padStart(3, "0")}`,
-  name, destination, message, story, photoUrl: null,
-}));
+interface StoryRow {
+  id: string;
+  name: string;
+  destination: string;
+  message: string;
+  story: string;
+  photo_url: string | null;
+  is_demo: boolean;
+}
 
-/** Ganti isi fungsi ini dengan query Supabase nanti; komponen tidak perlu diubah. */
+/** Read published public stories from the online database on every page request. */
 export async function getStories(): Promise<Story[]> {
-  return stories;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || defaultUrl;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || defaultPublishableKey;
+  const endpoint = new URL("/rest/v1/stories", url);
+  endpoint.searchParams.set("select", "id,name,destination,message,story,photo_url,is_demo");
+  endpoint.searchParams.set("published", "eq.true");
+  endpoint.searchParams.set("order", "sort_order.asc,id.asc");
+  endpoint.searchParams.set("limit", "100");
+
+  const headers: Record<string, string> = { apikey: key };
+  // Legacy anon JWT keys require Authorization; modern publishable keys do not.
+  if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
+  const response = await fetch(endpoint, {
+    headers,
+    cache: "no-store",
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw new Error(`Story API HTTP ${response.status}`);
+  const rows: StoryRow[] = await response.json();
+  if (!Array.isArray(rows)) throw new Error("Unexpected story API response");
+  return rows.map(({ id, name, destination, message, story, photo_url, is_demo }) => ({
+    id, name, destination, message, story, photoUrl: photo_url, isDemo: is_demo,
+  }));
 }
